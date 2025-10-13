@@ -167,7 +167,7 @@ CCR-GAN-Healthcare-Augs/
 
 ## Usage Instructions
 
-### 1. Train the CCR-GAN
+### Train the CCR-GAN
 
 Train the model on either dataset using dataset-specific configs (ensure Python 3.9 is active):
 
@@ -180,6 +180,23 @@ python CCRGAN.py
 Run cells In[28] to In[49] in Data-preprocessing-Stroke.ipynb to restore the synthetic data to its original dimension and scale.
 
 - Key Arguments stored in cyclesetting.py
+
+### Computational Complexity Analysis
+
+To address concerns about computational cost, we measured total running time and peak memory of CCR-GAN and baseline models (GAN, WGAN, DPGAN, EMR-WGAN, and medGAN) under identical hardware and software conditions. All experiments were conducted on a consistent hardware platform: an Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz, and 32 GB DDR4 RAM, using PyTorch 1.11.0 (CPU version, without CUDA support). Results are summarized in SUPPLEMENTARY TABLE 1:
+
+![](C:\Users\DELL\AppData\Roaming\marktext\images\2025-10-13-14-09-24-6614CDC9-DC85-4a9e-AB4D-56192125A3DB.png)
+
+Notes：
+
+1. Total Training Time: Wall time (real elapsed time) for the complete training process (2 000 epochs on full-batch data).
+2. Peak Memory: Measured via Python memory_profiler library (v0.61.0) using the %memit IPython magic command. The value represents the maximum system memory (DDR4 RAM) occupied during the entire training cycle (corresponding to the "Total Training Time" in this table) —— including memory consumption by model parameters, computation graph, training data loading, optimizer, and intermediate calculation tensors (no exclusion of training-related components).
+
+**Computational overhead of CCR-GAN**: From SUPPLEMENTARY TABLE 1, CCR-GAN exhibits the highest (or near-highest) total training time across both datasets. Its peak memory footprint also falls into the higher range among all models. Future research may focus on optimizing the model architecture to reduce computational overhead while maintaining performance.
+**Factor influencing computational cost**: A notable discrepancy emerges in the cost drivers between CCR-GAN and baseline models: Baseline models (GAN, WGAN, DPGAN, EMR-WGAN, medGAN) require longer training times on the Stroke dataset than on the HD dataset. In contrast, CCR-GAN incurs higher training time and memory cost on the HD dataset. This difference in computational cost can be attributed to the characteristics of the datasets. We uniformly used 70% of the raw data to construct the training sets for both tasks. Specifically, the Stroke training set contains 3,420 samples with a relatively small feature space (3 continuous features and 7 discrete features), while the HD training set has fewer samples (860 in total) but a significantly larger feature dimension (16 continuous features and 26 discrete features).This discrepancy in dataset properties reveals a key distinction in what drives computational costs for different models: baseline models (GAN, WGAN, DPGAN, EMR-WGAN, and medGAN) exhibit greater sensitivity to sample size in terms of computational cost, whereas CCR-GAN’s cost is more strongly influenced by the total number of features (both continuous and discrete).
+
+**Real-World Feasibility**：As shown in SUPPLEMENTARY TABLE 1, all models (including CCR-GAN) have memory requirements within the range of common CPU hardware (peak memory < 250 MiB, well below the 32 GB DDR4 RAM of the test platform). Additionally, the total training time (≤ 8 min for all models) is feasible for real-world deployment—even in resource-constrained environments, such costs are manageable for routine training and application.
+We believe the supplementary complexity analysis and detailed rationale above fully address the concerns about computational cost and real-world feasibility.
 
 ## License
 
