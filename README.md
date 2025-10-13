@@ -165,23 +165,7 @@ CCR-GAN-Healthcare-Augs/
     └── cyclesetting.py   # Configuration parameters for cycle models
 ```
 
-## Usage Instructions
-
-### Train the CCR-GAN
-
-Train the model on either dataset using dataset-specific configs (ensure Python 3.9 is active):
-
-#### Example 1: Train on Stroke Dataset and generate Counterfactual Data
-
-```bash
-python CCRGAN.py
-```
-
-Run cells In[28] to In[49] in Data-preprocessing-Stroke.ipynb to restore the synthetic data to its original dimension and scale.
-
-- Key Arguments stored in cyclesetting.py
-
-### Computational Complexity Analysis
+## Computational Complexity Analysis
 
 To address concerns about computational cost, we measured total running time and peak memory of CCR-GAN and baseline models (GAN, WGAN, DPGAN, EMR-WGAN, and medGAN) under identical hardware and software conditions. All experiments were conducted on a consistent hardware platform: an Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz, and 32 GB DDR4 RAM, using PyTorch 1.11.0 (CPU version, without CUDA support). Results are summarized in SUPPLEMENTARY TABLE 1:
 
@@ -257,6 +241,22 @@ Notes：
 
 **Real-World Feasibility**：As shown in SUPPLEMENTARY TABLE 1, all models (including CCR-GAN) have memory requirements within the range of common CPU hardware (peak memory < 250 MiB, well below the 32 GB DDR4 RAM of the test platform). Additionally, the total training time (≤ 8 min for all models) is feasible for real-world deployment—even in resource-constrained environments, such costs are manageable for routine training and application.
 We believe the supplementary complexity analysis and detailed rationale above fully address the concerns about computational cost and real-world feasibility.
+
+## Usage Instructions
+
+### Train the CCR-GAN
+
+Train the model on either dataset using dataset-specific configs (ensure Python 3.9 is active):
+
+#### Example 1: Train on Stroke Dataset and generate Counterfactual Data
+
+```bash
+python CCRGAN.py
+```
+
+Run cells In[28] to In[49] in Data-preprocessing-Stroke.ipynb to restore the synthetic data to its original dimension and scale.
+
+- Key Arguments stored in cyclesetting.py
 
 ## License
 
