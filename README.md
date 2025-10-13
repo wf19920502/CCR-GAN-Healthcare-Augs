@@ -247,16 +247,6 @@ To address concerns about computational cost, we measured total running time and
  </tbody>
 </table>
 
-| Methods  | Stroke                           |                   | HD                               |                   |
-| -------- | -------------------------------- | ----------------- | -------------------------------- | ----------------- |
-|          | Total Training Time (min, mm:ss) | Peak Memory (MiB) | Total Training Time (min, mm:ss) | Peak Memory (MiB) |
-| DPGAN    | 3:50                             | 239.16            | 1:22                             | 196.75            |
-| EMR-WGAN | 5:07                             | 196.36            | 1:42                             | 197.16            |
-| GAN      | 2:40                             | 195.18            | 0:51                             | 195.61            |
-| medGAN   | 3:49                             | 195.41            | 1:21                             | 197.17            |
-| WGAN     | 2:36                             | 195.38            | 2:31                             | 195.89            |
-| CCR-GAN  | 5:05                             | 207.39            | 7:44                             | 248.52            |
-
 Notes：
 
 1. Total Training Time: Wall time (real elapsed time) for the complete training process (2 000 epochs on full-batch data).
