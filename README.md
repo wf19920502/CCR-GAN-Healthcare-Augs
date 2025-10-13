@@ -185,7 +185,77 @@ Run cells In[28] to In[49] in Data-preprocessing-Stroke.ipynb to restore the syn
 
 To address concerns about computational cost, we measured total running time and peak memory of CCR-GAN and baseline models (GAN, WGAN, DPGAN, EMR-WGAN, and medGAN) under identical hardware and software conditions. All experiments were conducted on a consistent hardware platform: an Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz, and 32 GB DDR4 RAM, using PyTorch 1.11.0 (CPU version, without CUDA support). Results are summarized in SUPPLEMENTARY TABLE 1:
 
-![](C:\Users\DELL\AppData\Roaming\marktext\images\2025-10-13-14-09-24-6614CDC9-DC85-4a9e-AB4D-56192125A3DB.png)
+<h3>SUPPLEMENTARY TABLE 1</h3>
+<p>Complexity Analysis Results</p>
+<table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%;">
+ <thead>
+ <tr>
+ <th rowspan="2" style="text-align: center;">Methods</th>
+ <th colspan="2" style="text-align: center;">Stroke</th>
+ <th colspan="2" style="text-align: center;">HD</th>
+ </tr>
+ <tr>
+ <th style="text-align: center;">Total Training Time (min, mm:ss)</th>
+ <th style="text-align: center;">Peak Memory (MiB)</th>
+ <th style="text-align: center;">Total Training Time (min, mm:ss)</th>
+ <th style="text-align: center;">Peak Memory (MiB)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td style="text-align: center;">DPGAN</td>
+ <td style="text-align: center;">3:50</td>
+ <td style="text-align: center;">239.16</td>
+ <td style="text-align: center;">1:22</td>
+ <td style="text-align: center;">196.75</td>
+ </tr>
+ <tr>
+ <td style="text-align: center;">EMR-WGAN</td>
+ <td style="text-align: center;">5:07</td>
+ <td style="text-align: center;">196.36</td>
+ <td style="text-align: center;">1:42</td>
+ <td style="text-align: center;">197.16</td>
+ </tr>
+ <tr>
+ <td style="text-align: center;">GAN</td>
+ <td style="text-align: center;">2:40</td>
+ <td style="text-align: center;">195.18</td>
+ <td style="text-align: center;">0:51</td>
+ <td style="text-align: center;">195.61</td>
+ </tr>
+ <tr>
+ <td style="text-align: center;">medGAN</td>
+ <td style="text-align: center;">3:49</td>
+ <td style="text-align: center;">195.41</td>
+ <td style="text-align: center;">1:21</td>
+ <td style="text-align: center;">197.17</td>
+ </tr>
+ <tr>
+ <td style="text-align: center;">WGAN</td>
+ <td style="text-align: center;">2:36</td>
+ <td style="text-align: center;">195.38</td>
+ <td style="text-align: center;">2:31</td>
+ <td style="text-align: center;">195.89</td>
+ </tr>
+ <tr>
+ <td style="text-align: center;">CCR-GAN</td>
+ <td style="text-align: center;">5:05</td>
+ <td style="text-align: center;">207.39</td>
+ <td style="text-align: center;">7:44</td>
+ <td style="text-align: center;">248.52</td>
+ </tr>
+ </tbody>
+</table>
+
+| Methods  | Stroke                           |                   | HD                               |                   |
+| -------- | -------------------------------- | ----------------- | -------------------------------- | ----------------- |
+|          | Total Training Time (min, mm:ss) | Peak Memory (MiB) | Total Training Time (min, mm:ss) | Peak Memory (MiB) |
+| DPGAN    | 3:50                             | 239.16            | 1:22                             | 196.75            |
+| EMR-WGAN | 5:07                             | 196.36            | 1:42                             | 197.16            |
+| GAN      | 2:40                             | 195.18            | 0:51                             | 195.61            |
+| medGAN   | 3:49                             | 195.41            | 1:21                             | 197.17            |
+| WGAN     | 2:36                             | 195.38            | 2:31                             | 195.89            |
+| CCR-GAN  | 5:05                             | 207.39            | 7:44                             | 248.52            |
 
 Notes：
 
